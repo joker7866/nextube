@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTube Downloader - Modern & Fast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+                <span>NexHub</span>
+            </div>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="downloader"><i class="fas fa-download"></i> Downloader</button>
+                <button class="tab-btn" data-tab="tracker"><i class="fas fa-tag"></i> Price Tracker</button>
+                <button class="tab-btn" data-tab="news"><i class="fas fa-newspaper"></i> AI News</button>
+                <button class="tab-btn" data-tab="trends"><i class="fas fa-fire"></i> Viral Trends</button>
+            </nav>
+
+            <div class="common-audio-controls">
+                <span>AI Voice:</span>
+                <div class="lang-toggle-group">
+                    <button class="lang-btn active" data-lang="hi">Hindi</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+            </div>
+            <div class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </header>
+
+        <main>
+            <!-- Downloader Tab -->
+            <div id="downloader-tab" class="tab-content">
+                <section class="url-input-section">
+                    <h1>NexTube Downloader</h1>
+                    <p>Paste any YouTube/Social Media URL or drag and drop.</p>
+                    <div class="input-wrapper" id="drop-zone">
+                        <input type="text" id="url-input" placeholder="Paste link here..." autocomplete="off">
+                        <button id="analyze-btn" class="primary-btn">
+                            <i class="fas fa-search"></i> Analyze
+                        </button>
+                    </div>
+                </section>
+                <!-- Existing sections moved into JS control if needed, but for now we wrap them -->
+                <div id="dl-result-wrapper">
+                    <section class="result-section hidden" id="result-section">
+                        <div class="video-preview-card glass-card">
+                            <div class="thumbnail-wrapper">
+                                <img id="thumbnail" src="" alt="Thumbnail">
+                                <span class="duration" id="duration">--:--</span>
+                            </div>
+                            <div class="info-content">
+                                <h2 id="title">Video Title Goes Here</h2>
+                                <p id="uploader"><i class="fas fa-user"></i> Uploader Name</p>
+                                
+                                <div class="download-options">
+                                    <button id="download-best-btn" class="action-btn best">
+                                        <i class="fas fa-bolt"></i> Download Best HD (MP4)
+                                    </button>
+                                    <button id="music-mode-btn" class="action-btn music">
+                                        <i class="fas fa-music"></i> Audio Only (MP3)
+                                    </button>
+                                </div>
+        
+                                <div class="custom-options">
+                                    <label><i class="fas fa-signal"></i> Select Your Preferred Quality:</label>
+                                    <div id="format-buttons" class="format-grid">
+                                        <!-- Quality buttons injected here -->
+                                        <p class="loader-tiny">Analyzing formats...</p>
+                                    </div>
+                                    <button id="download-custom-btn" class="secondary-btn glow-btn"><i class="fas fa-check-circle"></i> Confirm & Download</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+        
+                    <section class="progress-section hidden" id="progress-section">
+                        <div class="glass-card progress-card">
+                            <div class="progress-info">
+                                <span id="progress-status">Initializing...</span>
+                                <span id="download-speed">0 KB/s</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-percentage"><span id="progress-percent">0</span>%</div>
+                            <div class="download-complete hidden" id="download-complete">
+                                <p>Download Complete!</p>
+                                <a id="download-link" href="#" class="primary-btn">
+                                    <i class="fas fa-download"></i> Save File
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="error-msg" id="error-msg"></div>
+            </div>
+
+            <!-- Price Tracker Tab -->
+            <div id="tracker-tab" class="tab-content hidden">
+                <section class="url-input-section">
+                    <h1>NexTrack <span>Price Tracker</span></h1>
+                    <p>Track Amazon/Flipkart prices and get AI discount alerts.</p>
+                    <div class="input-wrapper">
+                        <input type="text" id="track-url-input" placeholder="Paste Amazon/Flipkart link here..." autocomplete="off">
+                        <button id="track-btn" class="primary-btn">
+                            <i class="fas fa-plus"></i> Track Product
+                        </button>
+                    </div>
+                    <div class="tracker-controls">
+                        <button id="refresh-all-btn" class="secondary-btn-mini"><i class="fas fa-sync-alt"></i> Refresh All</button>
+                        <a href="/export" class="secondary-btn-mini"><i class="fas fa-file-export"></i> Export CSV</a>
+                    </div>
+                </section>
+
+                <section class="tracker-dashboard">
+                    <div id="product-list" class="product-grid">
+                        <!-- Product Cards injected here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- AI News Assistant Tab -->
+            <div id="news-tab" class="tab-content hidden">
+                <section class="url-input-section news-hero">
+                    <div class="news-hero-badge"><i class="fas fa-satellite-dish"></i> LIVE</div>
+                    <h1>AI News <span>Personal Assistant</span></h1>
+                    <p>India & World news — read aloud in Hindi or English with one tap.</p>
+
+                    <div class="news-search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="news-search-input" placeholder="Search news...">
+                        <button id="news-search-btn" class="main-search-btn"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+
+                    <div class="news-categories">
+                        <button class="cat-btn active" data-cat="India"><i class="fas fa-flag"></i> India</button>
+                        <button class="cat-btn" data-cat="World"><i class="fas fa-globe"></i> World</button>
+                        <button class="cat-btn" data-cat="Business"><i class="fas fa-chart-line"></i> Business</button>
+                        <button class="cat-btn" data-cat="Sports"><i class="fas fa-futbol"></i> Sports</button>
+                        <button class="cat-btn" data-cat="Technology"><i class="fas fa-microchip"></i> Tech</button>
+                        <button class="cat-btn" data-cat="Entertainment"><i class="fas fa-film"></i> Entertainment</button>
+                        <button class="cat-btn" data-cat="Health"><i class="fas fa-heart-pulse"></i> Health</button>
+                    </div>
+
+                    <div class="news-toolbar">
+                        <span id="news-count-label" class="news-count-label"></span>
+                        <button id="read-all-btn" class="read-all-btn" style="display:none">
+                            <i class="fas fa-play-circle"></i> Read All Headlines
+                        </button>
+                    </div>
+                </section>
+
+                <section class="news-dashboard">
+                    <div id="news-list" class="news-grid">
+                        <!-- News items injected here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Viral Trends & Scripts Tab -->
+            <div id="trends-tab" class="tab-content hidden">
+                <section class="url-input-section">
+                    <h1>Viral <span>Trends & AI Tools</span></h1>
+                    <p>Discover trends, generate viral scripts, and get top hashtags with AI.</p>
+                    
+                    <div class="trends-input-group">
+                        <input type="text" id="trends-query" placeholder="Enter your niche (e.g. Cricket, AI, Food)...">
+                        <button id="main-search-btn" class="main-search-btn"><i class="fas fa-search"></i> Search Trends</button>
+                    </div>
+
+                    <div class="action-grid">
+                        <div class="action-card" id="btn-find-videos" data-type="video">
+                            <i class="fas fa-video"></i>
+                            <span>Trending Videos</span>
+                        </div>
+                        <div class="action-card" id="btn-gen-script" data-type="script">
+                            <i class="fas fa-pen-nib"></i>
+                            <span>Viral Script</span>
+                        </div>
+                        <div class="action-card" id="btn-gen-tags" data-type="tags">
+                            <i class="fas fa-hashtag"></i>
+                            <span>Hashtags</span>
+                        </div>
+                    </div>
+                    <div class="platform-icons">
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                </section>
+
+                <section class="trends-results">
+                    <div id="trends-list" class="trends-grid"></div>
+                    <div id="script-result" class="glass-card script-display hidden">
+                        <!-- Script content here -->
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 NexTube Downloader. Built with speed and style.</p>
+        </footer>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
