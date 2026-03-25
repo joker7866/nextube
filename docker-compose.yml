@@ -1,0 +1,18 @@
+# --- NexHub AI Suite Deployment ---
+# Map port 5001 (host) to 5000 (container)
+version: '3.8'
+
+services:
+  nexhub:
+    build: .
+    container_name: nexhub-ai-assistant
+    ports:
+      - "5001:5000"
+    restart: always
+    volumes:
+      - ./downloads:/app/downloads
+      - ./prices.db:/app/prices.db
+      - ./static/audio:/app/static/audio
+    environment:
+      - PORT=5000
+    # Add shared memory or other needed performance headers if needed

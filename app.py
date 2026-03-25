@@ -21,10 +21,12 @@ news_assistant = NewsAssistant()
 DOWNLOAD_FOLDER = os.path.join(os.getcwd(), 'downloads')
 os.makedirs(DOWNLOAD_FOLDER, exist_ok=True)
 
-# User's provided path to yt-dlp and ffmpeg
+# Use system PATH for ffmpeg in Docker/Linux, or hardcoded for local Windows
 YT_DLP_PATH = r"C:\Users\kishore\Downloads\yt-dlp"
-# ffmpeg_location should be the DIRECTORY containing ffmpeg.exe
-FFMPEG_DIR = YT_DLP_PATH
+if os.path.exists(YT_DLP_PATH):
+    FFMPEG_DIR = YT_DLP_PATH
+else:
+    FFMPEG_DIR = None # This will tell yt-dlp to find ffmpeg in system PATH
 
 # Global progress storage
 progress_map = {}
@@ -399,4 +401,5 @@ def generate_hashtags():
     return jsonify({'hashtags': tags})
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # Binding to 0.0.0.0:5000 inside the container
+    app.run(host='0.0.0.0', port=5000, debug=True)
